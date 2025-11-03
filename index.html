@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Integral de Gestión de Claves</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Prototipo: Gestión de Claves Maestras 🔒</h1>
+        <p>Implementación del Modelo Matemático Integral (PMV 1 y PMV 2)</p>
+    </header>
+
+    <main>
+        <div class="tab-nav">
+            <button class="tab-link active" data-tab="pmv1">PMV 1: Fortaleza y Riesgo</button>
+            <button class="tab-link" data-tab="pmv2">PMV 2: Custodia de Claves</button>
+        </div>
+
+        <div id="pmv1" class="tab-content active">
+            <section class="calculadora">
+                <h2>PMV 1: Calculador de Fortaleza y Riesgo</h2>
+                <p>Escribe una contraseña para analizarla en tiempo real.</p>
+                
+                <div class="input-group">
+                    <label for="password">Ingrese su clave:</label>
+                    <input type="password" id="password" placeholder="Escriba aquí...">
+                </div>
+                
+                <div id="set-inspector">
+                    <h3>Inspector del Set de Caracteres (S)</h3>
+                    <div class="inspector-grid">
+                        <div class="char-type" id="type-lower"><span>a-z</span><small>+26</small></div>
+                        <div class="char-type" id="type-upper"><span>A-Z</span><small>+26</small></div>
+                        <div class="char-type" id="type-numeric"><span>0-9</span><small>+10</small></div>
+                        <div class="char-type" id="type-symbol"><span>#?!$</span><small>+32</small></div>
+                    </div>
+                </div>
+
+                <div id="analisis-detallado" class="analisis" style="display: none;">
+                    <h3>Análisis del Modelo (PMV 1):</h3>
+                    <div class="info-calculo">
+                        <p>Longitud (L): <strong id="info-l"></strong></p>
+                        <p>Set de Caracteres (S): <strong id="info-set"></strong></p>
+                        <p>Combinaciones (N = S^L): <strong id="info-n"></strong></p>
+                    </div>
+                    <div id="resultado-puntaje" class="resultado"></div>
+                    <div id="calc-puntaje" class="math-calc"></div>
+                    <div id="resultado-riesgo" class="resultado"></div>
+                    <div id="calc-riesgo" class="math-calc"></div>
+                </div>
+            </section>
+        </div>
+
+        <div id="pmv2" class="tab-content">
+            <section class="calculadora orange"> <h2>PMV 2 (Parte A): Dividir Secreto (Función Polinómica)</h2>
+                <p>Genera "partes" de un secreto que solo se pueden armar con un umbral (k).</p>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="secreto">Secreto (S) (como número):</label>
+                        <input type="number" id="secreto" placeholder="Ej: 5000 (tu clave)">
+                    </div>
+                    <div class="input-group">
+                        <label for="umbral">Umbral (k) (Mínimo de personas):</label>
+                        <input type="number" id="umbral" placeholder="Ej: 3" min="2">
+                    </div>
+                    <div class="input-group">
+                        <label for="partes">Partes (n) (Total a repartir):</label>
+                        <input type="number" id="partes" placeholder="Ej: 5" min="2">
+                    </div>
+                </div>
+                
+                <button id="btn-dividir" class="btn-principal">Generar Partes</button>
+                
+                <div id="analisis-pmv2-dividir" class="analisis" style="display: none;">
+                    <h3>Resultados de la División:</h3>
+                    <div id="info-polinomio" class="info-calculo"></div>
+                    <div id="analisis-riesgo-colusion" class="resultado peligro"></div>
+                    <div id="calc-riesgo-colusion" class="math-calc peligro"></div>
+                    <h4>Partes Generadas (Repartir esto):</h4>
+                    <ul id="lista-partes" class="lista-partes"></ul>
+                </div>
+            </section>
+
+            <section class="calculadora orange"> <h2>PMV 2 (Parte B): Reconstruir Secreto (Interpolación)</h2>
+                <p>Pega 'k' partes generadas para recuperar el secreto original.</p>
+                
+                <div class="input-group">
+                    <label for="partes-pegadas">Pega al menos 'k' partes aquí (formato: x,y):</label>
+                    <textarea id="partes-pegadas" rows="5" placeholder="Ejemplo:
+1, 5010
+2, 5024
+3, 5042"></textarea>
+                </div>
+                
+                <button id="btn-reconstruir" class="btn-principal">Reconstruir Secreto</button>
+                
+                <div id="analisis-pmv2-reconstruir" class="analisis" style="display: none;">
+                    <h3>Resultado de la Reconstrucción:</h3>
+                    <div id="secreto-reconstruido" class="resultado exito"></div>
+                    <div id="calc-reconstruccion" class="math-calc exito" style="display: none;"></div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

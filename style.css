@@ -1,0 +1,323 @@
+/* --- RESETS Y FUENTE BASE --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Fuente moderna */
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a; /* Fondo modo oscuro */
+    color: #f0f0f0;
+    line-height: 1.6;
+}
+
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+/* --- HEADER --- */
+header {
+    background-color: #2c2c2c;
+    color: white;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-bottom: 3px solid #3498db; /* Azul UCV */
+}
+
+header h1 {
+    margin: 0;
+    font-weight: 500;
+}
+header p {
+    margin: 0.2rem 0 0 0;
+    color: #aaa;
+    font-weight: 300;
+}
+
+/* --- NUEVO: SISTEMA DE PESTAÑAS --- */
+.tab-nav {
+    display: flex;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #333;
+}
+
+.tab-link {
+    flex: 1; /* Ocupa el 50% */
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    background: #333;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-link:hover {
+    background: #444;
+    color: #fff;
+}
+
+.tab-link.active {
+    background: #2c2c2c;
+    color: #fff;
+    border-bottom-color: #3498db; /* Pestaña PMV 1 */
+}
+
+.tab-link[data-tab="pmv2"].active {
+    border-bottom-color: #e67e22; /* Pestaña PMV 2 */
+}
+
+/* Oculta el contenido de la pestaña inactiva */
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+/* --- TARJETA CALCULADORA (MODO OSCURO) --- */
+.calculadora {
+    background-color: #2c2c2c;
+    border: 1px solid #444;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    margin-bottom: 2rem;
+    padding: 2.5rem;
+    /* Borde superior de color */
+    border-top: 4px solid #3498db; /* Azul por defecto */
+}
+
+/* Borde naranja para PMV 2 */
+.calculadora.orange {
+    border-top-color: #e67e22;
+}
+
+.calculadora h2 {
+    color: #fff;
+    border-bottom: 1px solid #555;
+    padding-bottom: 0.75rem;
+    margin-top: 0;
+    font-weight: 500;
+}
+.calculadora h2 + p {
+    color: #bbb;
+    font-style: italic;
+}
+
+/* --- FORMULARIOS (MODO OSCURO) --- */
+.input-group label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.input-group input[type="password"],
+.input-group input[type="text"],
+.input-group input[type="number"],
+#pmv2-reconstruir textarea {
+    padding: 0.85rem 1rem;
+    border: 1px solid #555;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    background-color: #1f1f1f;
+    color: #f0f0f0;
+    width: 100%;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+}
+
+.input-group input:focus,
+#pmv2-reconstruir textarea:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+}
+
+.calculadora.orange input:focus,
+.calculadora.orange textarea:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 8px rgba(230, 126, 34, 0.5);
+}
+
+/* --- INSPECTOR (MODO OSCURO) --- */
+#set-inspector {
+    background-color: #222;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+}
+#set-inspector h3 {
+    margin: 0 0 1rem 0;
+    text-align: center;
+    font-size: 1rem;
+    color: #aaa;
+    font-weight: 500;
+}
+.inspector-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+.char-type {
+    flex: 1;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 5px;
+    background-color: #333;
+    color: #888;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    border: 2px solid #333;
+}
+.char-type span {
+    font-family: monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: block;
+}
+.char-type small {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.char-type.active {
+    background-color: #e7f3ff;
+    color: #2980b9;
+    opacity: 1;
+    border-color: #3498db;
+}
+
+/* --- BOTONES Y RESULTADOS (MODO OSCURO) --- */
+.analisis {
+    margin-top: 2rem;
+    border-top: 1px solid #555;
+    padding-top: 1.5rem;
+}
+
+.info-calculo {
+    background-color: #222;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+    border: 1px solid #444;
+}
+.info-calculo p {
+    margin: 0.5rem 0;
+    font-family: monospace;
+    font-size: 1rem;
+    color: #ddd;
+}
+
+.resultado {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border-radius: 5px 5px 0 0;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0;
+    word-wrap: break-word;
+}
+.math-calc {
+    font-family: monospace;
+    font-size: 0.95rem;
+    padding: 1rem;
+    border-radius: 0 0 5px 5px;
+    margin-bottom: 1.5rem;
+    word-wrap: break-word;
+    background-color: #222;
+    color: #bbb;
+    border: 1px solid #444;
+    border-top: none;
+}
+.resultado.exito {
+    background-color: #2e7d32;
+    color: #fff;
+}
+.math-calc.exito {
+    border-color: #2e7d32;
+}
+.resultado.peligro {
+    background-color: #c62828;
+    color: #fff;
+}
+.math-calc.peligro {
+    border-color: #c62828;
+}
+.math-calc p, .math-calc li { margin: 5px 0; }
+
+/* --- PMV 2 (MODO OSCURO) --- */
+.form-grid {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.form-grid .input-group {
+    flex: 1; 
+    margin-bottom: 0;
+}
+
+.btn-principal {
+    background-color: #e67e22;
+    color: white;
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.btn-principal:hover {
+    background-color: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.lista-partes {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 250px;
+    overflow-y: auto; 
+    border: 1px solid #444;
+    border-radius: 5px;
+}
+.lista-partes li {
+    padding: 0.8rem 1rem;
+    font-family: monospace;
+    font-size: 1.1rem;
+    border-bottom: 1px solid #444;
+    word-wrap: break-word;
+}
+.lista-partes li:nth-child(even) {
+    background-color: #222;
+}
+.lista-partes li:last-child {
+    border-bottom: none;
+}
+.lista-partes li strong {
+    color: #e67e22;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 700px) {
+    .form-grid {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .inspector-grid {
+        flex-direction: column;
+    }
+    .tab-nav {
+        flex-direction: column;
+    }
+}
